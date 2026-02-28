@@ -1,0 +1,287 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.home {
+  padding: 20px 16px 48px;
+  max-width: 960px;
+  margin: 0 auto;
+
+  @include tablet  { padding: 24px 20px 48px; }
+  @include laptop  { padding: 28px 24px 60px; }
+}
+
+// Hero
+.hero {
+  background: linear-gradient(135deg, $orange 0%, $orange-dark 100%);
+  border-radius: $radius;
+  padding: 24px 20px;
+  margin-bottom: 22px;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+
+  @include tablet { padding: 28px 24px; }
+  @include laptop { padding: 36px 32px; }
+
+  &__circles {
+    position: absolute;
+    top: -50px; right: -50px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 40px solid rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+  }
+
+  &__circles2 {
+    position: absolute;
+    bottom: -60px; left: 30px;
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    border: 30px solid rgba(255, 255, 255, 0.06);
+    pointer-events: none;
+  }
+
+  &__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    font-family: 'Fira Code', monospace;
+  }
+
+  &__title {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    margin-bottom: 8px;
+
+    @include tablet { font-size: 26px; }
+    @include laptop { font-size: 30px; }
+  }
+
+  &__sub {
+    font-size: 13px;
+    opacity: 0.85;
+    line-height: 1.6;
+    margin-bottom: 18px;
+    max-width: 420px;
+  }
+
+  &__stats {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+}
+
+.hstat {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: $radius-sm;
+  padding: 8px 14px;
+  text-align: center;
+  flex: 1;
+  min-width: 60px;
+
+  &__n {
+    font-size: 20px;
+    font-weight: 800;
+    font-family: 'Fira Code', monospace;
+    line-height: 1;
+  }
+
+  &__l {
+    font-size: 10px;
+    opacity: 0.75;
+    margin-top: 3px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+}
+
+// Filter bar
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: $text3;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.filter-btn {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1.5px solid $border2;
+  color: $text2;
+  background: #fff;
+  transition: all 0.18s;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+
+  &:hover { border-color: $orange; color: $orange; }
+
+  &.active { background: $orange; color: #fff; border-color: $orange; box-shadow: 0 3px 10px rgba(255, 107, 43, 0.25); }
+
+  &--easy.active   { background: $easy;   border-color: $easy;   box-shadow: 0 3px 10px rgba(22, 163, 74, 0.25); }
+  &--medium.active { background: $medium; border-color: $medium; box-shadow: 0 3px 10px rgba(217, 119, 6, 0.25); }
+  &--hard.active   { background: $hard;   border-color: $hard;   box-shadow: 0 3px 10px rgba(220, 38, 38, 0.25); }
+}
+
+// Section head
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: $text2;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.count-badge {
+  background: $orange-soft;
+  color: $orange;
+  border: 1px solid $orange-border;
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: 'Fira Code', monospace;
+}
+
+// Cards grid
+.cards-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  @include tablet { display: grid; grid-template-columns: repeat(2, 1fr); }
+}
+
+// Assignment card
+.acard {
+  @include card;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.22s;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, $orange, $orange-dark);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  &:hover {
+    border-color: $orange-border;
+    box-shadow: $shadow-hover;
+    transform: translateY(-2px);
+
+    &::before { opacity: 1; }
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  &__num {
+    font-size: 11px;
+    font-weight: 700;
+    color: $text3;
+    font-family: 'Fira Code', monospace;
+    background: $bg;
+    border: 1px solid $border;
+    border-radius: 5px;
+    padding: 2px 7px;
+  }
+
+  &__title {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin-bottom: 5px;
+    color: $text;
+  }
+
+  &__question {
+    font-size: 12px;
+    color: $text2;
+    line-height: 1.65;
+    font-family: 'Fira Code', monospace;
+    margin-bottom: 14px;
+  }
+
+  &__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__tables { display: flex; gap: 5px; flex-wrap: wrap; }
+
+  &__cta {
+    font-size: 12px;
+    font-weight: 700;
+    color: $orange;
+    transition: letter-spacing 0.2s;
+  }
+
+  &:hover &__cta { letter-spacing: 0.03em; }
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+
+  &--easy   { background: $easy-soft;   color: $easy; }
+  &--medium { background: $medium-soft; color: $medium; }
+  &--hard   { background: $hard-soft;   color: $hard; }
+}
+
+.tbl-chip {
+  background: $bg;
+  border: 1px solid $border2;
+  border-radius: 5px;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-family: 'Fira Code', monospace;
+  color: $text3;
+}
+
+.home__loading { text-align: center; padding: 40px; color: $text2; font-size: 14px; }
+.home__error   { text-align: center; padding: 40px; color: $hard;  font-size: 14px; }
+.no-results    { text-align: center; padding: 40px; color: $text3; font-size: 13px; }

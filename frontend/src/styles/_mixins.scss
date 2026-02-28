@@ -1,0 +1,25 @@
+@use 'variables' as *;
+
+@mixin tablet  { @media (min-width: 641px)  { @content; } }
+@mixin laptop  { @media (min-width: 1024px) { @content; } }
+@mixin desktop { @media (min-width: 1281px) { @content; } }
+
+@mixin card {
+  background: $card;
+  border: 1.5px solid $border;
+  border-radius: $radius;
+  box-shadow: $shadow;
+}
+
+@mixin orange-btn {
+  background: $orange;
+  color: #fff;
+  border: none;
+  border-radius: $radius-sm;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.18s;
+  box-shadow: 0 3px 12px rgba(255, 107, 43, 0.35);
+  &:hover { background: $orange-dark; transform: translateY(-1px); }
+  &:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+}
